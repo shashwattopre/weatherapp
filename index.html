@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weatherly — Clean Weather App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <h1>Weatherly</h1>
+          <div style="font-size:12px;color:var(--muted)">Search city, view forecast & hourly chart</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="q" type="text" placeholder="Enter city">
+          <button id="searchBtn">Search</button>
+        </div>
+        <div class="toggle">
+          <button id="geoBtn" class="small-btn" title="Use your location">Use my location</button>
+          <div class="unit-toggle" id="unitToggle">°C</div>
+          <button id="themeBtn" class="small-btn">Toggle theme</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div id="mainCard" class="card theme-sunny">
+          <div id="status" class="msg" style="display:none">Sample message</div>
+
+          <div id="currentWrap" style="display:none">
+            <div class="current">
+              <div style="display:grid;gap:6px;align-items:center">
+                <img id="icon" src="" alt="icon" width="88" height="88" />
+                <div id="cond" style="text-align:center;color:var(--muted)"></div>
+              </div>
+
+              <div>
+                <div class="big-temp" id="temp">--°</div>
+                <div style="color:var(--muted)" id="loc">Location</div>
+                <div style="margin-top:8px;color:var(--muted)">Humidity: <span id="hum">--</span>% • Wind: <span
+                    id="wind">--</span> m/s</div>
+              </div>
+            </div>
+
+            <div class="forecast" id="forecast"></div>
+
+            <div class="hourly-chart card" style="margin-top:12px;padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:600">Next 24 hrs</div>
+                <div style="font-size:13px;color:var(--muted)" id="chartUnit">°C</div>
+              </div>
+              <canvas id="chartCanvas" width="600" height="140"></canvas>
+            </div>
+          </div>
+
+          <div id="empty" style="padding:28px;text-align:center">
+            <div style="font-size:20px;font-weight:600;margin-bottom:8px">Search for a city to get started</div>
+            <div style="color:var(--muted)">Or click <strong>Use my location</strong> to auto-detect your weather.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="aside">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Controls & Info</div>
+            <div style="font-size:13px;color:var(--muted)" id="lastUpdate">—</div>
+          </div>
+
+          <div style="margin-top:10px;color:var(--muted);font-size:14px">Unit toggle switches between Celsius and
+            Fahrenheit (requests new data). Theme changes with weather conditions.</div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      Powered by OpenWeatherMap API
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script src="backend.js"></script>
+</body>
+
+</html>
